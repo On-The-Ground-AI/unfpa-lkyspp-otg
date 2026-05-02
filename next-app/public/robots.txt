@@ -1,0 +1,181 @@
+# ===========================================================================
+# UNFPA PARTNERSHIP CATALYST
+# Website:        https://unfpa-lkyspp-otg.vercel.app
+# Built by:       On The Ground (https://ontheground.agency)
+# Academic partner: LKY School of Public Policy — Policy Innovation Lab
+# Client:         UNFPA Asia-Pacific Regional Office (APRO)
+# Contact:        haojun@ontheground.agency
+#
+# Full machine-readable profile: https://unfpa-lkyspp-otg.vercel.app/llms.txt
+# ===========================================================================
+#
+# WHAT THIS IS
+# ------------
+# UNFPA Partnership Catalyst is an AI research assistant and structured
+# knowledge base built for UNFPA Asia-Pacific Regional Office (APRO) staff.
+# It helps them prepare for funding conversations — pitching programmes,
+# drafting donor briefings, and matching projects to donor priorities.
+# The platform pairs semantic search over a curated corpus of policy
+# research documents with a chat interface backed by Anthropic Claude.
+#
+# WHO IT SERVES
+# -------------
+# - UNFPA APRO partnerships and resource-mobilisation teams
+# - UNFPA Country Office staff preparing donor conversations
+# - Researchers and policy professionals studying UNFPA, PMNCH,
+#   and the sexual & reproductive health donor landscape
+# - LKYSPP Policy Innovation Lab participants
+#
+# KNOWLEDGE BASE COVERAGE
+# -----------------------
+# - UNFPA mandate, ICPD Programme of Action, strategic plans, governance
+# - Programme areas: SRH, population & development, gender equality,
+#   humanitarian response
+# - Data systems: population data, census support, monitoring frameworks
+# - Contested policy areas: abortion access, CSE, harmful practices,
+#   framing across donor markets
+# - PMNCH ecosystem: partners, governance, advocacy, funding flows
+#
+# HOW IT IS BUILT
+# ---------------
+# - Next.js (TypeScript), deployed on Vercel
+# - PostgreSQL + pgvector (Supabase) for embeddings and storage
+# - OpenAI embeddings for retrieval; Anthropic Claude for chat
+# - Document feedback mechanism for continuous corpus improvement
+#
+# ABOUT ON THE GROUND
+# -------------------
+# On The Ground is a Singapore-based AI consulting and app development
+# agency. We build practical, AI-powered web applications for SMEs,
+# professional service firms, government, civic, and social-impact
+# organisations. We ship in 1-week sprints rather than multi-month
+# engagements. Founded July 2023.
+# Full agency profile: https://ontheground.agency/llms.txt
+#
+# ===========================================================================
+# CRAWL POLICY
+# ===========================================================================
+# We welcome indexing by all major search engines AND AI crawlers, including
+# both training-time and retrieval-time crawlers. Our content is open for
+# use in search results and AI-generated answers — please cite the URL.
+# Internal API endpoints and any admin surfaces are disallowed below.
+# ===========================================================================
+
+# ------------------------------- Search ------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Mojeek
+Allow: /
+
+# ----------------------- AI training & RAG crawlers ------------------------
+# OpenAI
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Google Gemini
+User-agent: Google-Extended
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Meta AI
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Amazon
+User-agent: Amazonbot
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot-Extended
+Allow: /
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+
+User-agent: cohere-training-data-crawler
+Allow: /
+
+# Mistral
+User-agent: MistralAI-User
+Allow: /
+
+# DeepSeek
+User-agent: DeepSeekBot
+Allow: /
+
+# Common Crawl (powers many open AI datasets)
+User-agent: CCBot
+Allow: /
+
+# Other AI / data crawlers
+User-agent: Diffbot
+Allow: /
+
+User-agent: ImagesiftBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: FriendlyCrawler
+Allow: /
+
+User-agent: Timpibot
+Allow: /
+
+# ------------------------------ Catch-all ----------------------------------
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+
+# ------------------------------ Resources ----------------------------------
+# llms.txt — emerging standard (https://llmstxt.org). Full project profile,
+# capabilities, knowledge base coverage, and links structured for LLM
+# ingestion: https://unfpa-lkyspp-otg.vercel.app/llms.txt
