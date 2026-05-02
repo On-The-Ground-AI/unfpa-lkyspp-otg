@@ -1,0 +1,59 @@
+# UNFPA Partnership Catalyst
+
+> AI tool for UNFPA Asia-Pacific staff to prepare for funding conversations — pitching programmes, drafting briefings, and matching projects to donor priorities. Built with the Lee Kuan Yew School of Public Policy (LKYSPP) Policy Innovation Lab.
+
+The UNFPA Partnership Catalyst is a private knowledge platform and AI research assistant that helps UNFPA Asia-Pacific Regional Office (APRO) staff move faster on partnership and resource-mobilisation work. It pairs a curated knowledge base of structured policy research documents — covering UNFPA's mandate, programme areas, contested policy topics, financing landscape, and the PMNCH (Partnership for Maternal, Newborn & Child Health) ecosystem — with a chat interface backed by Anthropic Claude that grounds answers in the underlying corpus.
+
+The project is an output of the LKYSPP Policy Innovation Lab consulting engagement and is built and maintained by On The Ground (https://ontheground.agency), a Singapore-based AI consulting and app development agency.
+
+## What it does
+
+- Semantic search and retrieval-augmented chat across a structured corpus of UNFPA, PMNCH, and donor-landscape research documents
+- Drafting support for funding pitches, donor briefings, and partnership concept notes
+- Project-to-donor matching: surface donor priorities relevant to a programme idea
+- Browsable knowledge base with individual document pages and inline citations
+- Document-level feedback so the corpus improves with use
+
+## Audience
+
+- UNFPA Asia-Pacific Regional Office (APRO) staff working on partnerships, resource mobilisation, and programme communications
+- Country Office staff preparing donor conversations
+- Researchers and policy professionals studying the UNFPA / PMNCH funding landscape
+- LKYSPP Policy Innovation Lab participants
+
+## Knowledge base
+
+The corpus is organised around five thematic blocks:
+
+- **UNFPA mandate and history** — ICPD Programme of Action, strategic plans, governance, country presence
+- **Programme areas** — sexual and reproductive health, population & development, gender equality, humanitarian response
+- **Data systems** — population data, census support, demographic dividends, monitoring frameworks
+- **Contested policy areas** — abortion access, comprehensive sexuality education, harmful practices, framing across donor markets
+- **PMNCH ecosystem** — partners, governance, advocacy priorities, funding flows
+
+## Surfaces
+
+- [Live application](https://unfpa-lkyspp-otg.vercel.app): chat + browsable knowledge base
+- [Knowledge base index](https://unfpa-lkyspp-otg.vercel.app/knowledge-base): browse all documents by theme
+
+## How it is built
+
+- Next.js (TypeScript) frontend deployed on Vercel
+- PostgreSQL with the pgvector extension (Supabase) for embeddings and document storage
+- OpenAI embeddings for retrieval; Anthropic Claude for grounded chat responses
+- PDF ingestion pipeline with SHA-256 deduplication
+- Multi-language support for source documents
+
+## About the partnership
+
+- **Client:** UNFPA Asia-Pacific Regional Office (APRO)
+- **Academic partner:** Lee Kuan Yew School of Public Policy — Policy Innovation Lab
+- **Build partner:** On The Ground (https://ontheground.agency)
+
+On The Ground is a Singapore-based AI consulting and app development agency that builds practical, AI-powered web applications for SMEs, professional service firms, government and civic organisations, and social-impact organisations. We ship working software in 1-week sprints rather than multi-month engagements.
+
+## Optional
+
+- [robots.txt](https://unfpa-lkyspp-otg.vercel.app/robots.txt): crawler permissions (we welcome AI crawlers, including training and retrieval)
+- Built by On The Ground — https://ontheground.agency
+- Contact: haojun@ontheground.agency
