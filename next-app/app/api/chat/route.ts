@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { searchKnowledge } from '@/services/knowledgeDocumentService';
 import { buildSystemPrompt, getSearchVerticals, type AppMode } from '@/lib/prompts';
+import { CLAUDE_MODEL } from '@/lib/anthropic';
 
 const ANTHROPIC_API_URL = 'https://api.anthropic.com/v1/messages';
 const MAX_TOOL_ROUNDS = 3;      // safety cap on agentic tool-use loops
@@ -12,9 +13,12 @@ export const maxDuration = 180; // allow up to 3 minutes for agentic + wave resp
 // ── Tool definitions for Claude ──────────────────────────────────────────
 
 const TOOLS = [
-  // Anthropic's built-in web search (server-side, no API key needed)
+  // Anthropic's built-in web search (server-side, no API key needed).
+  // web_search_20260209 is the variant for current models (Sonnet 5 /
+  // Sonnet 4.6 / Opus 4.6+); the older web_search_20250305 is for
+  // pre-4.6 models only.
   {
-    type: 'web_search_20250305',
+    type: 'web_search_20260209',
     name: 'web_search',
     max_uses: 5,
   },
@@ -169,10 +173,15 @@ export async function POST(request: NextRequest) {
             // calls. Extended thinking added complexity (signature-preserving
             // assistant turns, token budgeting against max_tokens, empty-text
             // responses when budget exhausted) without measurable quality win
-            // for this use case. Claude Sonnet 4 is plenty capable without it.
+            // for this use case. Sonnet 5 runs adaptive thinking by default
+            // when `thinking` is omitted, so it must be disabled explicitly.
+            // max_tokens is 10000 (was 8000 on Sonnet 4): Sonnet 5's tokenizer
+            // produces ~30% more tokens for the same text, so the old cap
+            // would truncate equivalent-length answers.
             const body: Record<string, unknown> = {
-              model: 'claude-sonnet-4-20250514',
-              max_tokens: 8000,
+              model: CLAUDE_MODEL,
+              max_tokens: 10000,
+              thinking: { type: 'disabled' },
               system: systemPrompt,
               messages: msgs,
             };
@@ -191,7 +200,6 @@ export async function POST(request: NextRequest) {
                   headers: {
                     'x-api-key': apiKey!,
                     'anthropic-version': '2023-06-01',
-                    'anthropic-beta': 'web-search-2025-03-05',
                     'content-type': 'application/json',
                   },
                   body: JSON.stringify(body),
@@ -302,6 +310,11 @@ export async function POST(request: NextRequest) {
               let userMessage = 'AI service error. Please try again.';
               if (status === 401 || status === 403) {
                 userMessage = 'AI service authentication error. Please contact the administrator.';
+              } else if (status === 404) {
+                // Typically a retired/invalid model ID — not fixable by the
+                // user (and not fixable by rotating the API key).
+                userMessage =
+                  'AI model configuration error — the configured model may have been retired. Please contact the administrator.';
               } else if (status === 429) {
                 userMessage = 'AI service is temporarily overloaded. Please wait a moment and try again.';
               } else if (status >= 500) {
@@ -363,6 +376,24 @@ export async function POST(request: NextRequest) {
             if (lastStopReason === 'max_tokens') {
               finalText = responseText;
               break;
+            }
+
+            // Claude declined the request for safety reasons. Surface whatever
+            // explanation it produced instead of retrying (a retry or the
+            // tool-less synthesis call would just be declined again).
+            if (lastStopReason === 'refusal') {
+              finalText =
+                responseText ||
+                'I can’t help with that request. Please try rephrasing your question.';
+              break;
+            }
+
+            // A server-side tool turn (web search) paused at its iteration
+            // limit. Re-send the conversation with the partial assistant turn
+            // appended — Anthropic resumes where it left off.
+            if (lastStopReason === 'pause_turn') {
+              messages.push({ role: 'assistant', content: contentBlocks });
+              continue;
             }
 
             // If Claude had nothing to contribute (no text, no tool calls), stop.

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
+import { CLAUDE_MODEL } from '@/lib/anthropic';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,8 +24,13 @@ export async function GET() {
           'content-type': 'application/json',
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-20250514',
+          // Same model as /api/chat so this health check actually reflects
+          // what the chat endpoint will experience.
+          model: CLAUDE_MODEL,
           max_tokens: 32,
+          // Sonnet 5 defaults to adaptive thinking when `thinking` is
+          // omitted; disable it so the 32-token ping stays cheap.
+          thinking: { type: 'disabled' },
           messages: [{ role: 'user', content: 'Say "ok"' }],
         }),
       });
